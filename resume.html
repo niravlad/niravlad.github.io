@@ -132,6 +132,17 @@
       overflow: hidden;
     }
 
+
+    /* Screen-only design polish (print output unchanged) */
+    @media screen {
+      .resume-header { background: radial-gradient(900px 300px at 85% -20%, rgba(56,189,248,.28), transparent 60%), linear-gradient(135deg,#0b1224 0%,#0f172a 55%,#172554 100%); border-bottom: 4px solid transparent; border-image: linear-gradient(90deg,#06b6d4,#3b82f6,#8b5cf6) 1; }
+      .candidate-name { letter-spacing: -0.03em; text-shadow: 0 2px 24px rgba(56,189,248,.35); }
+      .contact-details-box { backdrop-filter: blur(6px); }
+      .resume-container, .resume-wrapper, .resume-page { box-shadow: 0 25px 60px -20px rgba(15,23,42,.35); }
+      .contact-line a, .action-bar a, .action-bar button { transition: all .2s ease; }
+      html { scroll-behavior: smooth; }
+    }
+
     /* Resume Header */
     .resume-header {
       background: #0f172a;

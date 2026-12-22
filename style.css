@@ -2096,3 +2096,107 @@ textarea.form-control {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   DESIGN POLISH v2
+   ========================================================================== */
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 12px); }
+::selection { background: rgba(6, 182, 212, 0.35); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; border-radius: 6px; }
+
+/* Scroll progress bar (element injected by script.js) */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: var(--gradient-primary); z-index: 1000;
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.6); transition: width 0.1s linear;
+}
+
+/* Hero: subtle dotted grid, fading out toward the edges */
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+          mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+}
+
+/* Hero subtitle: role on its own line, experience as a pill, no stray divider */
+.hero-subtitle { gap: 14px; }
+.hero-subtitle > span:nth-child(2) { display: none; }
+.hero-subtitle .gradient-text-emerald {
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em;
+  padding: 5px 14px; border-radius: var(--radius-full);
+  border: 1px solid rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08);
+  -webkit-text-fill-color: var(--accent-emerald); color: var(--accent-emerald);
+}
+
+/* Hero tech chips: tidy pills instead of underlined blocks */
+.hero-highlight-tag {
+  display: inline-block; margin: 2px 1px; padding: 1px 10px; line-height: 1.6;
+  border: 1px solid rgba(6, 182, 212, 0.28); border-bottom-color: rgba(6, 182, 212, 0.28);
+  border-radius: var(--radius-full); background: rgba(6, 182, 212, 0.08); font-size: 0.95em;
+}
+
+/* Floating badges no longer cover the terminal title bar */
+.floating-badge-1 { top: -34px; right: 24px; }
+.floating-badge-2 { bottom: -30px; left: 24px; }
+
+/* Primary buttons: lift + glow */
+.btn { transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast); }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary:hover { box-shadow: 0 10px 30px -8px rgba(6, 182, 212, 0.6); }
+
+/* Project cards: animated gradient top edge + stronger header on hover */
+.project-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 3;
+  background: var(--gradient-primary); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.45s ease;
+}
+.project-card:hover::before { transform: scaleX(1); }
+.project-card .project-type-icon { transition: transform 0.5s var(--transition-bounce, ease); }
+.project-card:hover .project-type-icon { transform: scale(1.18) rotate(-4deg); }
+.project-title { letter-spacing: -0.01em; }
+
+/* "Open source demo" cards (9-11) get a distinct ribbon */
+.project-card:has(.btn-view-project[data-project-id="9"]),
+.project-card:has(.btn-view-project[data-project-id="10"]),
+.project-card:has(.btn-view-project[data-project-id="11"]) { border-color: rgba(6, 182, 212, 0.25); }
+.project-card:has(.btn-view-project[data-project-id="9"])::after,
+.project-card:has(.btn-view-project[data-project-id="10"])::after,
+.project-card:has(.btn-view-project[data-project-id="11"])::after {
+  content: "LIVE DEMO CODE"; position: absolute; top: 14px; left: -34px; z-index: 4;
+  transform: rotate(-45deg); width: 130px; text-align: center; padding: 3px 0;
+  font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; color: #04202a;
+  background: var(--gradient-accent); box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+/* Section titles: short gradient underline */
+.section-title { position: relative; padding-bottom: 14px; }
+.section-title::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 64px; height: 3px;
+  transform: translateX(-50%); border-radius: 3px; background: var(--gradient-primary);
+}
+.section-header[style*="left"] .section-title::after, .text-left .section-title::after { left: 0; transform: none; }
+
+@media (max-width: 900px) {
+  .floating-badge-1 { top: -26px; right: 12px; }
+  .floating-badge-2 { bottom: -24px; left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .floating-badge, .project-card, .project-card::before { animation: none; transition: none; }
+}
+
+/* Terminal title stays on one line; badges sit below the card, clear of the title bar */
+.terminal-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; margin: 0 14px; text-align: center; }
+.floating-badge-1 { top: auto; bottom: -30px; right: 24px; left: auto; }
+.floating-badge-2 { bottom: -30px; left: 24px; }
+@media (max-width: 900px) { .floating-badge-1, .floating-badge-2 { bottom: -24px; } .floating-badge-1 { right: 12px; } }
+.hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+.hero-visual-card { margin-bottom: 40px; }
+.floating-badge-1, .floating-badge-2 { bottom: -52px; }
+@media (max-width: 1024px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+.hero-visual-card { margin-bottom: 70px; }
+.floating-badge-2 { bottom: -40px; left: 16px; }
+.floating-badge-1 { bottom: -76px; right: 16px; }
+@media (max-width: 1024px) { .hero-visual-card { margin-bottom: 90px; } }

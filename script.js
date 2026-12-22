@@ -567,3 +567,16 @@ function showToast(message) {
     setTimeout(() => toast.remove(), 300);
   }, 3500);
 }
+
+// Scroll progress bar
+document.addEventListener("DOMContentLoaded", () => {
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  document.body.prepend(bar);
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : "0";
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+});
