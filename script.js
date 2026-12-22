@@ -153,6 +153,71 @@ const projectDatabase = {
     ],
     tech: ["MERN Stack", "MongoDB", "Express.js", "React.js", "Node.js", "Vercel", "REST APIs", "GST Compliance", "RBAC Security"],
     impact: "Managing 100+ active corporate client accounts, zero compliance filing deadline misses, automated GSTR-1/3B lifecycle tracking, and reduced client onboarding time by 75%."
+  },
+  9: {
+    id: 9,
+    title: "SQL Performance Lab: Slow vs Optimized Queries",
+    client: "Technical Demonstration (open source)",
+    liveUrl: "https://github.com/niravlad/niravlad.github.io/tree/main/demos/sql-performance-lab",
+    liveLabel: "View Source Code on GitHub",
+    category: "database",
+    categoryLabel: "SQL Server Performance Engineering",
+    summary: "A reproducible lab on a generated 620,000-row SQL Server database that compares slow and optimized queries, execution plans, indexing strategies and stored procedure designs with measured results.",
+    problem: "Query tuning claims are easy to make and hard to verify. A demonstration needs realistic data volume, identical result sets for each pair of queries, and numbers that anyone can reproduce.",
+    solution: "Seeded 20k customers, 200k orders and 400k order items with set-based T-SQL, then wrote paired slow/fast queries, a before/after index experiment, and a cursor-versus-set-based stored procedure rewrite that is verified to return identical output.",
+    architecture: [
+      "Set-based data generator (no loops) producing 620,000 rows in about 4 seconds",
+      "SARGability fixes: function-wrapped date filter 673 reads to 22 reads (Index Scan to Index Seek), leading wildcard 142 to 5, implicit NVARCHAR conversion 1,035 to 6",
+      "Index design: composite (CustomerId, Status) plus covering INCLUDE indexes cut a workload query from 3,134 to 58 logical reads",
+      "Stored procedure refactor: cursor and scalar UDF replaced by one OUTER APPLY statement with TRY/CATCH and a transaction, 2,787 ms to 149 ms with zero mismatched rows",
+      "DMV queries for index usage and missing-index suggestions"
+    ],
+    tech: ["SQL Server", "T-SQL", "Execution Plans", "Index Tuning", "STATISTICS IO/TIME", "Stored Procedures", "DMVs"],
+    impact: "Measured on SQL Server 2019 (LocalDB): up to ~54x fewer logical reads and ~18.7x faster procedure execution. All scripts are repeatable."
+  },
+  10: {
+    id: 10,
+    title: "Business Management API (ASP.NET Core + SQL Server)",
+    client: "Technical Demonstration (open source)",
+    liveUrl: "https://github.com/niravlad/niravlad.github.io/tree/main/demos/business-api",
+    liveLabel: "View Source Code on GitHub",
+    category: "backend",
+    categoryLabel: "ASP.NET Core Web API",
+    summary: "A .NET 10 REST API for customer and employee management with JWT authentication, role-based authorization, Entity Framework Core on SQL Server, and interactive Swagger documentation.",
+    problem: "Business back-ends need to expose data to several kinds of users safely: staff who may read, managers who may edit, and administrators who may see sensitive HR data.",
+    solution: "Built a controller-based Web API with DTO validation, unique constraints, server-side paging, soft deletes, three roles, and a Swagger UI with a Bearer-token Authorize button.",
+    architecture: [
+      "JWT bearer authentication with issuer, audience, signature and lifetime validation",
+      "Roles Admin, Manager and Viewer enforced with [Authorize(Roles = ...)]; employee salary is returned only to Admin",
+      "ASP.NET Identity PasswordHasher (PBKDF2); identical login error for unknown user and wrong password",
+      "EF Core with SQL Server, unique indexes on e-mail, AsNoTracking reads, paging capped at 100 rows",
+      "RFC 7807 problem details: 400 validation, 401, 403, 409 duplicate e-mail",
+      "Secrets are not committed: production config starts empty and the app refuses to boot without a signing key"
+    ],
+    tech: ["ASP.NET Core", "C#", ".NET 10", "Entity Framework Core", "SQL Server", "JWT", "Swagger / OpenAPI"],
+    impact: "Verified end to end against SQL Server: authentication, role restrictions, validation and conflict handling all behave as documented."
+  },
+  11: {
+    id: 11,
+    title: "Database Synchronization & Reconciliation Engine",
+    client: "Technical Demonstration (open source)",
+    liveUrl: "https://github.com/niravlad/niravlad.github.io/tree/main/demos/database-sync",
+    liveLabel: "View Source Code on GitHub",
+    category: "database",
+    categoryLabel: "Data Engineering & ETL",
+    summary: "A T-SQL sync engine that moves changes from a messy source database to a constrained target database, logs every rejected row with a reason, and proves the result with an independent reconciliation.",
+    problem: "Legacy source data contains duplicates, invalid values and silent edits. A naive copy either fails on the first bad row or hides data loss.",
+    solution: "Implemented watermark-based incremental extraction, normalization, validation, in-batch and cross-database duplicate handling, hash-based change detection, transactional apply, run and error logs, and a reconciliation procedure.",
+    architecture: [
+      "Two databases (SyncSource, SyncTarget) on one instance with cross-database reads",
+      "Incremental extract by ModifiedAt watermark, advanced in the same transaction as the data",
+      "Validation and duplicate handling: INVALID_EMAIL, DUPLICATE_IN_SOURCE, DUPLICATE_IN_TARGET rows are skipped and logged, not fatal",
+      "SHA2-256 row hash so touched-but-unchanged rows are not rewritten",
+      "SyncRunLog and SyncErrorLog tables; a hard failure rolls back and records RUN_FAILED",
+      "Reconciliation reports MISSING_IN_TARGET (with reason), ORPHAN_IN_TARGET and VALUE_MISMATCH"
+    ],
+    tech: ["SQL Server", "T-SQL", "ETL", "Change Detection", "Error Logging", "Data Reconciliation"],
+    impact: "Re-running with no source changes reads 0 rows; a scenario with 4 bad rows, 1 clash and a hand-edited target row is fully accounted for by the logs and the reconciliation."
   }
 };
 
@@ -355,7 +420,7 @@ function populateProjectModal(project) {
       modalFooter.prepend(liveBtn);
     }
     liveBtn.href = project.liveUrl;
-    liveBtn.innerHTML = '<i class="fas fa-external-link-alt"></i> Visit Live Website';
+    liveBtn.innerHTML = `<i class="fas fa-external-link-alt"></i> ${project.liveLabel || "Visit Live Website"}`;
     liveBtn.style.display = "inline-flex";
   } else if (liveBtn) {
     liveBtn.style.display = "none";

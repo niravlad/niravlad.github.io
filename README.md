@@ -28,6 +28,7 @@ The website highlights 12+ years of hands-on experience in:
 | [`style.css`](style.css) | Custom modern CSS design system with HSL variables, glassmorphism, responsive grids, and dark/light mode support. |
 | [`script.js`](script.js) | Interactive features: project tag filtering, modal dialog, counter animations, clipboard copying, form mailto handler, and theme switcher. |
 | [`serve.js`](serve.js) | Zero-dependency local Node.js static HTTP preview server. |
+| [`demos/`](demos) | Three runnable technical demos: SQL Performance Lab, Business Management API (ASP.NET Core), Database Synchronization. |
 
 ---
 
