@@ -158,7 +158,7 @@ const projectDatabase = {
     id: 9,
     title: "SQL Performance Lab: Slow vs Optimized Queries",
     client: "Technical Demonstration (open source)",
-    liveUrl: "https://github.com/niravlad/niravlad.github.io/tree/main/demos/sql-performance-lab",
+    liveUrl: "https://github.com/niravlad/sql-performance-lab",
     liveLabel: "View Source Code on GitHub",
     category: "database",
     categoryLabel: "SQL Server Performance Engineering",
@@ -179,7 +179,7 @@ const projectDatabase = {
     id: 10,
     title: "Business Management API (ASP.NET Core + SQL Server)",
     client: "Technical Demonstration (open source)",
-    liveUrl: "https://github.com/niravlad/niravlad.github.io/tree/main/demos/business-api",
+    liveUrl: "https://github.com/niravlad/business-management-api",
     liveLabel: "View Source Code on GitHub",
     category: "backend",
     categoryLabel: "ASP.NET Core Web API",
@@ -201,7 +201,7 @@ const projectDatabase = {
     id: 11,
     title: "Database Synchronization & Reconciliation Engine",
     client: "Technical Demonstration (open source)",
-    liveUrl: "https://github.com/niravlad/niravlad.github.io/tree/main/demos/database-sync",
+    liveUrl: "https://github.com/niravlad/database-sync-engine",
     liveLabel: "View Source Code on GitHub",
     category: "database",
     categoryLabel: "Data Engineering & ETL",
@@ -218,6 +218,48 @@ const projectDatabase = {
     ],
     tech: ["SQL Server", "T-SQL", "ETL", "Change Detection", "Error Logging", "Data Reconciliation"],
     impact: "Re-running with no source changes reads 0 rows; a scenario with 4 bad rows, 1 clash and a hand-edited target row is fully accounted for by the logs and the reconciliation."
+  },
+  12: {
+    id: 12,
+    title: "Clean Architecture .NET 10 Order Management API",
+    client: "Open Source (reference architecture)",
+    liveUrl: "https://github.com/niravlad/clean-architecture-dotnet",
+    liveLabel: "View Source Code on GitHub",
+    category: "backend",
+    categoryLabel: ".NET Architecture & Testing",
+    summary: "A compact, production-style .NET 10 service showing how a company-grade codebase is structured: Domain, Application, Infrastructure and API layers with enforced dependency direction.",
+    problem: "Many sample APIs put business logic in controllers and tie it to the database, which makes rules hard to test and change.",
+    solution: "Business rules live in domain entities, each use case is a small handler behind repository ports, EF Core is an adapter, and the API only translates HTTP. Expected failures are returned as Result values and mapped to RFC 7807 responses in one place.",
+    architecture: [
+      "Domain: Product and Order entities enforce invariants (stock reservation, price snapshot, single cancellation)",
+      "Application: one handler per use case, ports for repositories and unit of work, Result<T> instead of exceptions for expected outcomes",
+      "Infrastructure: EF Core with SQL Server, rowversion optimistic concurrency, owned order items, transactional saves",
+      "API: thin controllers, central error mapping, health check with database probe, per-IP rate limiter, Swagger",
+      "Quality gates: warnings as errors, 25 tests (domain, application with fakes, API via WebApplicationFactory), GitHub Actions CI"
+    ],
+    tech: [".NET 10", "C#", "ASP.NET Core", "EF Core", "SQL Server", "xUnit", "GitHub Actions"],
+    impact: "All 25 tests pass in CI on Linux and the API was also run end to end against SQL Server."
+  },
+  13: {
+    id: 13,
+    title: "SQL Server DBA Diagnostic Toolkit",
+    client: "Open Source (DBA toolkit)",
+    liveUrl: "https://github.com/niravlad/sql-server-dba-toolkit",
+    liveLabel: "View Source Code on GitHub",
+    category: "database",
+    categoryLabel: "Database Administration & Performance",
+    summary: "Seven read-only diagnostic scripts that answer the questions asked first during a SQL Server incident or health check.",
+    problem: "When a database is slow or at risk, time is lost writing ad-hoc DMV queries and deciding what to look at first.",
+    solution: "A small set of focused scripts, each answering one question, safe to run on production because they only read DMVs and catalog views.",
+    architecture: [
+      "Top statements by CPU with average reads, elapsed time and query plans",
+      "Blocking chains and head blockers; long-running open transactions",
+      "Missing-index ranking with suggested DDL, plus never-read indexes that only cost writes",
+      "Fragmentation report that generates REORGANIZE / REBUILD commands without executing them",
+      "Filtered wait statistics with plain-language hints; database size and backup recoverability check"
+    ],
+    tech: ["SQL Server", "T-SQL", "DMVs", "Wait Statistics", "Index Tuning", "Backup & Recovery"],
+    impact: "Every script was executed against SQL Server 2019, and the caveats (DMV resets, edition limits) are documented."
   }
 };
 

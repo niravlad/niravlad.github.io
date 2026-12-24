@@ -2157,14 +2157,18 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 12p
 .project-card:hover .project-type-icon { transform: scale(1.18) rotate(-4deg); }
 .project-title { letter-spacing: -0.01em; }
 
-/* "Open source demo" cards (9-11) get a distinct ribbon */
+/* Open-source repository cards (9-13) get a distinct ribbon */
 .project-card:has(.btn-view-project[data-project-id="9"]),
 .project-card:has(.btn-view-project[data-project-id="10"]),
-.project-card:has(.btn-view-project[data-project-id="11"]) { border-color: rgba(6, 182, 212, 0.25); }
+.project-card:has(.btn-view-project[data-project-id="11"]),
+.project-card:has(.btn-view-project[data-project-id="12"]),
+.project-card:has(.btn-view-project[data-project-id="13"]) { border-color: rgba(6, 182, 212, 0.25); }
 .project-card:has(.btn-view-project[data-project-id="9"])::after,
 .project-card:has(.btn-view-project[data-project-id="10"])::after,
-.project-card:has(.btn-view-project[data-project-id="11"])::after {
-  content: "LIVE DEMO CODE"; position: absolute; top: 14px; left: -34px; z-index: 4;
+.project-card:has(.btn-view-project[data-project-id="11"])::after,
+.project-card:has(.btn-view-project[data-project-id="12"])::after,
+.project-card:has(.btn-view-project[data-project-id="13"])::after {
+  content: "OPEN SOURCE"; position: absolute; top: 14px; left: -34px; z-index: 4;
   transform: rotate(-45deg); width: 130px; text-align: center; padding: 3px 0;
   font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; color: #04202a;
   background: var(--gradient-accent); box-shadow: 0 2px 8px rgba(0,0,0,0.35);
