@@ -45,6 +45,7 @@
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#experience" class="nav-link">Experience</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#github" class="nav-link">GitHub</a></li>
           <li><a href="#education" class="nav-link">Education</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
           <li><a href="resume.html" target="_blank" class="nav-link" style="color:var(--accent-cyan);"><i class="fas fa-file-alt"></i> Printable CV</a></li>
@@ -1397,6 +1398,87 @@
   </section>
 
   <!-- ========================================================================
+       Open Source on GitHub
+       ======================================================================== -->
+  <section class="section" id="github">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fab fa-github"></i> Open Source</span>
+        <h2 class="section-title">Code on <span class="gradient-text">GitHub</span></h2>
+        <p class="section-subtitle">Runnable reference projects with tests, CI pipelines and documented trade-offs. All data is synthetic.</p>
+      </div>
+
+      <div class="repo-grid">
+        <a class="repo-card" href="https://github.com/niravlad/clean-architecture-dotnet" target="_blank" rel="noopener noreferrer">
+          <div class="repo-card-top">
+            <i class="fas fa-layer-group repo-icon"></i>
+            <span class="repo-visibility"><i class="fab fa-github"></i> Public</span>
+          </div>
+          <h3 class="repo-name">clean-architecture-dotnet</h3>
+          <p class="repo-desc">Clean Architecture .NET 10 order-management API: domain rules, use-case handlers, EF Core, health checks, CI.</p>
+          <div class="repo-tags"><span>C#</span><span>.NET 10</span><span>EF Core</span><span>xUnit</span></div>
+          <div class="repo-meta"><i class="fas fa-check-circle"></i> 25 tests &bull; CI<span class="repo-arrow"><i class="fas fa-arrow-right"></i></span></div>
+        </a>
+        <a class="repo-card" href="https://github.com/niravlad/redis-caching-dotnet" target="_blank" rel="noopener noreferrer">
+          <div class="repo-card-top">
+            <i class="fas fa-bolt repo-icon"></i>
+            <span class="repo-visibility"><i class="fab fa-github"></i> Public</span>
+          </div>
+          <h3 class="repo-name">redis-caching-dotnet</h3>
+          <p class="repo-desc">Redis cache-aside with stampede protection, negative caching, invalidation and a circuit breaker.</p>
+          <div class="repo-tags"><span>Redis</span><span>.NET 10</span><span>Distributed Lock</span></div>
+          <div class="repo-meta"><i class="fas fa-check-circle"></i> 24 tests &bull; real Redis in CI<span class="repo-arrow"><i class="fas fa-arrow-right"></i></span></div>
+        </a>
+        <a class="repo-card" href="https://github.com/niravlad/business-management-api" target="_blank" rel="noopener noreferrer">
+          <div class="repo-card-top">
+            <i class="fas fa-server repo-icon"></i>
+            <span class="repo-visibility"><i class="fab fa-github"></i> Public</span>
+          </div>
+          <h3 class="repo-name">business-management-api</h3>
+          <p class="repo-desc">ASP.NET Core API with JWT authentication, role-based access, customers and employees, Swagger.</p>
+          <div class="repo-tags"><span>ASP.NET Core</span><span>JWT</span><span>SQL Server</span></div>
+          <div class="repo-meta"><i class="fas fa-check-circle"></i> CI build<span class="repo-arrow"><i class="fas fa-arrow-right"></i></span></div>
+        </a>
+        <a class="repo-card" href="https://github.com/niravlad/sql-performance-lab" target="_blank" rel="noopener noreferrer">
+          <div class="repo-card-top">
+            <i class="fas fa-tachometer-alt repo-icon"></i>
+            <span class="repo-visibility"><i class="fab fa-github"></i> Public</span>
+          </div>
+          <h3 class="repo-name">sql-performance-lab</h3>
+          <p class="repo-desc">620k-row SQL Server lab: slow vs optimized queries, execution plans, indexes, procedure tuning.</p>
+          <div class="repo-tags"><span>SQL Server</span><span>T-SQL</span><span>Indexing</span></div>
+          <div class="repo-meta"><i class="fas fa-check-circle"></i> 3,134 &rarr; 58 reads<span class="repo-arrow"><i class="fas fa-arrow-right"></i></span></div>
+        </a>
+        <a class="repo-card" href="https://github.com/niravlad/database-sync-engine" target="_blank" rel="noopener noreferrer">
+          <div class="repo-card-top">
+            <i class="fas fa-sync-alt repo-icon"></i>
+            <span class="repo-visibility"><i class="fab fa-github"></i> Public</span>
+          </div>
+          <h3 class="repo-name">database-sync-engine</h3>
+          <p class="repo-desc">T-SQL incremental sync with duplicate handling, error logging and reconciliation.</p>
+          <div class="repo-tags"><span>T-SQL</span><span>ETL</span><span>Reconciliation</span></div>
+          <div class="repo-meta"><i class="fas fa-check-circle"></i> Idempotent re-runs<span class="repo-arrow"><i class="fas fa-arrow-right"></i></span></div>
+        </a>
+        <a class="repo-card" href="https://github.com/niravlad/sql-server-dba-toolkit" target="_blank" rel="noopener noreferrer">
+          <div class="repo-card-top">
+            <i class="fas fa-stethoscope repo-icon"></i>
+            <span class="repo-visibility"><i class="fab fa-github"></i> Public</span>
+          </div>
+          <h3 class="repo-name">sql-server-dba-toolkit</h3>
+          <p class="repo-desc">Seven read-only diagnostic scripts: top queries, blocking, indexes, waits, backups.</p>
+          <div class="repo-tags"><span>SQL Server</span><span>DMVs</span><span>DBA</span></div>
+          <div class="repo-meta"><i class="fas fa-check-circle"></i> Read-only by design<span class="repo-arrow"><i class="fas fa-arrow-right"></i></span></div>
+        </a>
+      </div>
+
+      <div class="repo-cta">
+        <a href="https://github.com/niravlad" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="fab fa-github"></i> View all repositories</a>
+        <a href="https://github.com/niravlad/niravlad#readme" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><i class="fas fa-id-card"></i> GitHub profile</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
        Education & Certifications Section
        ======================================================================== -->
   <section class="section" id="education">
@@ -1541,6 +1623,19 @@
 
             <div class="contact-channel-item">
               <div class="channel-left">
+                <div class="channel-icon"><i class="fab fa-github"></i></div>
+                <div>
+                  <div class="channel-title">GitHub</div>
+                  <div class="channel-val">github.com/niravlad</div>
+                </div>
+              </div>
+              <button class="btn-copy-channel" data-copy="https://github.com/niravlad" title="Copy GitHub URL">
+                <i class="far fa-copy"></i> Copy
+              </button>
+            </div>
+
+            <div class="contact-channel-item">
+              <div class="channel-left">
                 <div class="channel-icon"><i class="fas fa-map-marker-alt"></i></div>
                 <div>
                   <div class="channel-title">Location / Availability</div>
@@ -1613,6 +1708,8 @@
           <li><a href="#skills">Skills</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#github">GitHub</a></li>
+          <li><a href="https://github.com/niravlad" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
           <li><a href="#education">Education</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="resume.html" target="_blank">Printable CV</a></li>
