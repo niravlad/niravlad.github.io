@@ -260,6 +260,28 @@ const projectDatabase = {
     ],
     tech: ["SQL Server", "T-SQL", "DMVs", "Wait Statistics", "Index Tuning", "Backup & Recovery"],
     impact: "Every script was executed against SQL Server 2019, and the caveats (DMV resets, edition limits) are documented."
+  },
+  14: {
+    id: 14,
+    title: "Redis Caching in .NET: Production-Grade Cache-Aside",
+    client: "Open Source (performance engineering)",
+    liveUrl: "https://github.com/niravlad/redis-caching-dotnet",
+    liveLabel: "View Source Code on GitHub",
+    category: "backend",
+    categoryLabel: "Caching & Performance",
+    summary: "An ASP.NET Core API that puts Redis in front of a slow data source and handles the failure modes that usually appear only in production.",
+    problem: "A naive cache helps until a hot key expires and hundreds of requests hit the database together, a missing id is requested in a loop, a write leaves stale data, or Redis itself goes down.",
+    solution: "Implemented cache-aside behind a small ICacheStore port with a Redis adapter and an in-memory adapter, then added single-flight loading, negative caching, TTL jitter, version-stamp invalidation and a circuit breaker, each covered by tests.",
+    architecture: [
+      "Single-flight loading with a Redis lock (SET NX PX) and Lua compare-and-delete release; waiting callers reuse the winner's result, across multiple app instances",
+      "Negative caching for missing ids, TTL jitter to avoid synchronized expiry",
+      "Invalidate-on-write for items and a list version stamp (INCR) that invalidates every cached page without scanning keys",
+      "Fail-open to the data source plus a circuit breaker so a Redis outage degrades speed, not availability",
+      "X-Cache HIT/MISS/COALESCED headers and a /api/cache/stats endpoint (hit ratio, source loads, cache errors)",
+      "24 tests: the same scenarios run on the in-memory store and on a real redis:7 container in GitHub Actions"
+    ],
+    tech: ["Redis", "StackExchange.Redis", ".NET 10", "ASP.NET Core", "Distributed Locking", "xUnit", "GitHub Actions"],
+    impact: "50 concurrent cold reads of one key cause a single database call; a cached read returns in about 0 ms versus about 200 ms from the source."
   }
 };
 
